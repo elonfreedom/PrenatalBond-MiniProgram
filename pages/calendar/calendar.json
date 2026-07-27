@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "互动日历",
+  "usingComponents": {
+    "calendar-card": "/components/calendar-card/calendar-card",
+    "loading": "/components/loading/loading"
+  }
+}

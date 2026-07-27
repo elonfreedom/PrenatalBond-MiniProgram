@@ -1,0 +1,36 @@
+<view class="create-page">
+  <view class="header">
+    <view class="icon">👶</view>
+    <view class="title">创建宝宝空间</view>
+    <view class="subtitle">记录和宝宝的每一次互动</view>
+  </view>
+
+  <view class="form">
+    <view class="form-item">
+      <view class="label">宝宝昵称</view>
+      <input
+        class="input"
+        placeholder="给Ta取个小名吧（可选）"
+        value="{{babyName}}"
+        bind:input="onBabyNameInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="label">预产期</view>
+      <picker mode="date" value="{{dueDate}}" start="{{minDate}}" bindchange="onDueDateChange">
+        <view class="input picker {{dueDate ? '' : 'placeholder'}}">
+          {{dueDate || '请选择预产期'}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="btn-section">
+    <button class="submit-btn" bind:tap="onSubmit" loading="{{loading}}" disabled="{{!dueDate}}">
+      创建空间
+    </button>
+    <view class="skip" bind:tap="onSkip">稍后再邀请伴侣</view>
+  </view>
+</view>

@@ -1,0 +1,124 @@
+.profile-page {
+  min-height: 100vh;
+  padding: 20rpx 30rpx;
+  background: #F8F8F8;
+}
+
+/* 用户卡片 */
+.user-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.role {
+  font-size: 24rpx;
+  color: #FF6B81;
+  margin-top: 8rpx;
+}
+
+.edit-btn {
+  font-size: 26rpx;
+  color: #FF6B81;
+  padding: 12rpx 24rpx;
+  border: 1rpx solid #FF6B81;
+  border-radius: 30rpx;
+}
+
+/* 宝宝信息 */
+.baby-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 16rpx;
+}
+
+.baby-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.baby-week {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #FF4757;
+}
+
+.baby-days {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+/* 功能菜单 */
+.menu-section {
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #CCCCCC;
+}
+
+/* 退出登录 */
+.logout-btn {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 30rpx;
+  color: #FF4757;
+  background: #ffffff;
+  border-radius: 24rpx;
+  margin-top: 40rpx;
+}

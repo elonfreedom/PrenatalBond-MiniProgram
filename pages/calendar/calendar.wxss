@@ -1,0 +1,81 @@
+.calendar-page {
+  min-height: 100vh;
+  padding: 20rpx 30rpx;
+  padding-bottom: 120rpx;
+}
+
+/* 统计卡片 */
+.stats-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: linear-gradient(135deg, #FF6B81, #FF4757);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  color: #ffffff;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  opacity: 0.8;
+  margin-top: 8rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 日历 */
+.calendar-section {
+  margin-bottom: 30rpx;
+}
+
+/* 本月摘要 */
+.summary-section {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 129, 0.08);
+}
+
+.summary-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+}
+
+.summary-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.summary-text {
+  font-size: 28rpx;
+  color: #666666;
+}

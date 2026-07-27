@@ -1,0 +1,6 @@
+<view class="loading-mask" wx:if="{{show}}">
+  <view class="loading-box">
+    <view class="spinner"></view>
+    <text class="text">{{text}}</text>
+  </view>
+</view>

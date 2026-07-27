@@ -1,0 +1,92 @@
+.detail-page {
+  min-height: 100vh;
+  padding: 40rpx;
+  background: #ffffff;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: #999999;
+}
+
+/* 故事标题 */
+.story-header {
+  margin-bottom: 40rpx;
+}
+
+.story-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.story-meta {
+  display: flex;
+  gap: 16rpx;
+}
+
+.story-category {
+  font-size: 24rpx;
+  color: #FF6B81;
+  background: #FFE8EC;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.story-duration {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 故事内容 */
+.story-content {
+  background: #FAFAFA;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.story-text {
+  font-size: 30rpx;
+  color: #333333;
+  line-height: 2;
+  text-align: justify;
+}
+
+/* 操作按钮 */
+.action-section {
+  margin-top: 40rpx;
+}
+
+.record-btn {
+  width: 100% !important;
+  background: linear-gradient(135deg, #FF6B81, #FF4757) !important;
+  color: #ffffff !important;
+  border-radius: 50rpx !important;
+  padding: 24rpx 0 !important;
+  font-size: 32rpx !important;
+  border: none !important;
+  margin-bottom: 20rpx;
+}
+
+.record-btn::after {
+  border: none;
+}
+
+.share-btn {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #FF6B81 !important;
+  border: 2rpx solid #FF6B81 !important;
+  border-radius: 50rpx !important;
+  padding: 24rpx 0 !important;
+  font-size: 32rpx !important;
+}
+
+.share-btn::after {
+  border: none;
+}

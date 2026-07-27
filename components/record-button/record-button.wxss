@@ -1,0 +1,82 @@
+.record-button-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.record-btn {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B81, #FF4757);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 30rpx rgba(255, 71, 87, 0.4);
+  transition: transform 0.2s;
+}
+
+.record-btn:active {
+  transform: scale(0.95);
+}
+
+.record-btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.record-btn.recording {
+  transform: scale(1.1);
+  box-shadow: 0 12rpx 40rpx rgba(255, 71, 87, 0.6);
+}
+
+.inner-circle {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mic-icon {
+  font-size: 48rpx;
+}
+
+.pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 107, 129, 0.5);
+  animation: pulse 1.5s infinite;
+}
+
+.pulse-ring.delay {
+  animation-delay: 0.5s;
+}
+
+@keyframes pulse {
+  0% {
+    width: 160rpx;
+    height: 160rpx;
+    opacity: 1;
+  }
+  100% {
+    width: 280rpx;
+    height: 280rpx;
+    opacity: 0;
+  }
+}
+
+.tip {
+  margin-top: 24rpx;
+  font-size: 26rpx;
+  color: #999999;
+}

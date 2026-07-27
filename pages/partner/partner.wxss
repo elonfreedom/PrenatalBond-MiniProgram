@@ -1,0 +1,84 @@
+.partner-page {
+  min-height: 100vh;
+  padding: 20rpx 30rpx;
+}
+
+/* 伴侣信息 */
+.partner-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #FFF5F5, #FFE8EC);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.info {
+  margin-left: 24rpx;
+}
+
+.name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.status {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.status.online {
+  color: #4ADE80;
+}
+
+/* 录音列表 */
+.recordings-section {
+  margin-top: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.empty-tip {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.load-more,
+.no-more {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 24rpx;
+  color: #999999;
+}

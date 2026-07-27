@@ -1,0 +1,70 @@
+<view class="poems-page">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索诗词、作者"
+      value="{{keyword}}"
+      bind:input="onSearchInput"
+      bind:confirm="onSearch"
+      confirm-type="search"
+    />
+    <view class="search-btn" bind:tap="onSearch">搜索</view>
+  </view>
+
+  <!-- 朝代筛选 -->
+  <scroll-view class="dynasty-filter" scroll-x>
+    <view
+      class="dynasty-item {{dynasty === '' ? 'active' : ''}}"
+      bind:tap="onDynastyTap"
+      data-dynasty=""
+    >
+      全部
+    </view>
+    <view
+      class="dynasty-item {{dynasty === item ? 'active' : ''}}"
+      wx:for="{{dynasties}}"
+      wx:key="*this"
+      bind:tap="onDynastyTap"
+      data-dynasty="{{item}}"
+    >
+      {{item}}
+    </view>
+  </scroll-view>
+
+  <!-- 诗词列表 -->
+  <view class="poems-list">
+    <view
+      class="poem-item"
+      wx:for="{{poems}}"
+      wx:key="id"
+      bind:tap="onPoemTap"
+      data-id="{{item.id}}"
+    >
+      <view class="poem-title">{{item.title}}</view>
+      <view class="poem-meta">
+        <text class="poem-author" wx:if="{{item.author}}">{{item.author}}</text>
+        <text class="poem-dynasty" wx:if="{{item.dynasty}}">{{item.dynasty}}</text>
+      </view>
+      <view class="poem-preview">{{item.content}}</view>
+      <view class="poem-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+        <view class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{poems.length === 0 && !loading}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">没有找到相关诗词</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading && poems.length > 0}}">
+    加载中...
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && poems.length > 0}}">
+    没有更多了
+  </view>
+</view>

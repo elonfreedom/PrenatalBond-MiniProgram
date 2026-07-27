@@ -1,0 +1,97 @@
+.detail-page {
+  min-height: 100vh;
+  padding: 40rpx;
+  background: #ffffff;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: #999999;
+}
+
+/* 诗词标题 */
+.poem-header {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.poem-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.poem-meta {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 诗词内容 */
+.poem-content {
+  background: linear-gradient(135deg, #FFF5F5, #FFE8EC);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.poem-line {
+  font-size: 34rpx;
+  color: #333333;
+  line-height: 2;
+  text-align: center;
+}
+
+/* 标签 */
+.poem-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 40rpx;
+}
+
+.tag {
+  font-size: 24rpx;
+  color: #FF6B81;
+  background: #FFE8EC;
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+/* 操作按钮 */
+.action-section {
+  margin-top: 60rpx;
+}
+
+.record-btn {
+  width: 100% !important;
+  background: linear-gradient(135deg, #FF6B81, #FF4757) !important;
+  color: #ffffff !important;
+  border-radius: 50rpx !important;
+  padding: 24rpx 0 !important;
+  font-size: 32rpx !important;
+  border: none !important;
+  margin-bottom: 20rpx;
+}
+
+.record-btn::after {
+  border: none;
+}
+
+.share-btn {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #FF6B81 !important;
+  border: 2rpx solid #FF6B81 !important;
+  border-radius: 50rpx !important;
+  padding: 24rpx 0 !important;
+  font-size: 32rpx !important;
+}
+
+.share-btn::after {
+  border: none;
+}

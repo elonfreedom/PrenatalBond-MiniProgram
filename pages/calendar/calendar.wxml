@@ -1,0 +1,51 @@
+<view class="calendar-page">
+  <loading show="{{loading}}" />
+
+  <!-- 统计卡片 -->
+  <view class="stats-card" wx:if="{{stats}}">
+    <view class="stat-item">
+      <view class="stat-value">{{streak}}</view>
+      <view class="stat-label">连续打卡</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-value">{{stats.total_days || 0}}</view>
+      <view class="stat-label">互动天数</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-value">{{stats.total_recordings || 0}}</view>
+      <view class="stat-label">录音总数</view>
+    </view>
+  </view>
+
+  <!-- 日历 -->
+  <view class="calendar-section">
+    <calendar-card
+      year="{{year}}"
+      month="{{month}}"
+      records="{{records}}"
+      bind:monthChange="onMonthChange"
+      bind:dayTap="onDayTap"
+    />
+  </view>
+
+  <!-- 本月摘要 -->
+  <view class="summary-section" wx:if="{{stats}}">
+    <view class="summary-title">本月摘要</view>
+    <view class="summary-items">
+      <view class="summary-item">
+        <text class="summary-icon">👩</text>
+        <text class="summary-text">妈妈录音 {{stats.mother_recordings || 0}} 次</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-icon">👨</text>
+        <text class="summary-text">爸爸录音 {{stats.father_recordings || 0}} 次</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-icon">👶</text>
+        <text class="summary-text">宝宝动了 {{stats.fetal_moves || 0}} 次</text>
+      </view>
+    </view>
+  </view>
+</view>

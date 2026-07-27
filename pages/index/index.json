@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "胎教伴侣",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "prompt-card": "/components/prompt-card/prompt-card",
+    "recording-item": "/components/recording-item/recording-item",
+    "loading": "/components/loading/loading"
+  }
+}

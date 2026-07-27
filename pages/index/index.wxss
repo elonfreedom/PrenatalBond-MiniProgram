@@ -1,0 +1,149 @@
+.index-page {
+  min-height: 100vh;
+  padding: 20rpx 30rpx;
+  padding-bottom: 120rpx;
+}
+
+/* 宝宝状态卡片 */
+.baby-card {
+  background: linear-gradient(135deg, #FF6B81, #FF4757);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  color: #ffffff;
+}
+
+.baby-header {
+  display: flex;
+  align-items: center;
+}
+
+.baby-icon {
+  font-size: 60rpx;
+  margin-right: 20rpx;
+}
+
+.baby-info {
+  flex: 1;
+}
+
+.baby-week {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.baby-stage {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 4rpx;
+}
+
+.partner-status {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  margin-right: 8rpx;
+}
+
+.partner-status.online .status-dot {
+  background: #4ADE80;
+}
+
+.baby-desc {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.days-left {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.days-left .highlight {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+/* 通用 section */
+.section {
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.section-header .section-title {
+  margin-bottom: 0;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #FF6B81;
+}
+
+.no-prompt {
+  text-align: center;
+  padding: 40rpx;
+  color: #999999;
+  font-size: 26rpx;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 129, 0.08);
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.action-item text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 录音列表 */
+.recordings-list {
+  min-height: 200rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 60rpx;
+  color: #999999;
+  font-size: 26rpx;
+}

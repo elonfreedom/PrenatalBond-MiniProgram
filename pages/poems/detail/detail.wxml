@@ -1,0 +1,36 @@
+<view class="detail-page" wx:if="{{poem}}">
+  <!-- 诗词标题 -->
+  <view class="poem-header">
+    <view class="poem-title">{{poem.title}}</view>
+    <view class="poem-meta">
+      <text wx:if="{{poem.author}}">{{poem.author}}</text>
+      <text wx:if="{{poem.dynasty}}">· {{poem.dynasty}}</text>
+    </view>
+  </view>
+
+  <!-- 诗词内容 -->
+  <view class="poem-content">
+    <view class="poem-line" wx:for="{{poem.content_lines}}" wx:key="*this">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 标签 -->
+  <view class="poem-tags" wx:if="{{poem.tags && poem.tags.length > 0}}">
+    <view class="tag" wx:for="{{poem.tags}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <!-- 朗读按钮 -->
+  <view class="action-section">
+    <button class="record-btn" bind:tap="onRecord">
+      🎙️ 给宝宝朗读这首诗
+    </button>
+    <button class="share-btn" open-type="share">
+      📤 分享给伴侣
+    </button>
+  </view>
+</view>
+
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

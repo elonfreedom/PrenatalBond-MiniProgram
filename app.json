@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/space/create/create",
+    "pages/space/join/join",
+    "pages/record/record",
+    "pages/playback/playback",
+    "pages/calendar/calendar",
+    "pages/poems/list/list",
+    "pages/poems/detail/detail",
+    "pages/stories/list/list",
+    "pages/stories/detail/detail",
+    "pages/report/report",
+    "pages/profile/profile",
+    "pages/partner/partner"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF6B81",
+    "navigationBarTitleText": "胎教伴侣",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF5F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF6B81",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "text": "日历",
+        "iconPath": "static/icons/calendar.png",
+        "selectedIconPath": "static/icons/calendar-active.png"
+      },
+      {
+        "pagePath": "pages/poems/list/list",
+        "text": "诗词",
+        "iconPath": "static/icons/poem.png",
+        "selectedIconPath": "static/icons/poem-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "static/icons/profile.png",
+        "selectedIconPath": "static/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

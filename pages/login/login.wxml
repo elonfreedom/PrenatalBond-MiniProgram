@@ -1,0 +1,29 @@
+<view class="login-page">
+  <view class="logo-section">
+    <view class="logo">🤰</view>
+    <view class="app-name">胎教伴侣</view>
+    <view class="slogan">让爸爸从旁观者变成参与者</view>
+  </view>
+
+  <view class="features">
+    <view class="feature-item">
+      <text class="feature-icon">🎙️</text>
+      <text class="feature-text">每日语音互动</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-icon">💑</text>
+      <text class="feature-text">夫妻语音接力</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-icon">📖</text>
+      <text class="feature-text">诗词故事库</text>
+    </view>
+  </view>
+
+  <view class="btn-section">
+    <button class="login-btn" bind:tap="onLogin" loading="{{loading}}">
+      微信一键登录
+    </button>
+    <view class="tip">登录即表示同意《用户协议》和《隐私政策》</view>
+  </view>
+</view>

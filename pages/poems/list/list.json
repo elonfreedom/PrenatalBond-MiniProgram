@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "古诗词",
+  "usingComponents": {
+    "loading": "/components/loading/loading"
+  }
+}

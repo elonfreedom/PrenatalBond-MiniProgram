@@ -1,0 +1,42 @@
+<view class="partner-page">
+  <loading show="{{loading && recordings.length === 0}}" />
+
+  <!-- 伴侣信息 -->
+  <view class="partner-card" wx:if="{{partnerInfo}}">
+    <image class="avatar" src="{{partnerInfo.avatar_url || '/static/icons/default-avatar.png'}}" mode="aspectFill" />
+    <view class="info">
+      <view class="name">{{partnerInfo.nickname || '伴侣'}}</view>
+      <view class="status {{partnerInfo.is_online ? 'online' : ''}}">
+        {{partnerInfo.is_online ? '在线' : '离线'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 录音列表 -->
+  <view class="recordings-section">
+    <view class="section-title">录音动态</view>
+    <view class="recordings-list">
+      <recording-item
+        wx:for="{{recordings}}"
+        wx:key="id"
+        recording="{{item}}"
+        bind:tap="onRecordingTap"
+        bind:like="onLike"
+      />
+    </view>
+
+    <view class="empty" wx:if="{{recordings.length === 0 && !loading}}">
+      <text class="empty-icon">💑</text>
+      <text class="empty-text">伴侣还没有录音</text>
+      <text class="empty-tip">提醒Ta来和宝宝说说话吧</text>
+    </view>
+
+    <view class="load-more" wx:if="{{loading && recordings.length > 0}}">
+      加载中...
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && recordings.length > 0}}">
+      没有更多了
+    </view>
+  </view>
+</view>

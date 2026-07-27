@@ -1,0 +1,78 @@
+<view class="record-page">
+  <!-- 话术引导 -->
+  <view class="prompt-section" wx:if="{{promptContent}}">
+    <view class="prompt-label">今日互动</view>
+    <view class="prompt-text">{{promptContent}}</view>
+  </view>
+
+  <view class="prompt-section" wx:else>
+    <view class="prompt-label">自由录音</view>
+    <view class="prompt-text">想和宝宝说什么就说什么吧</view>
+  </view>
+
+  <!-- 录音区域 -->
+  <view class="record-section">
+    <block wx:if="{{!recorded}}">
+      <record-button
+        maxDuration="{{30}}"
+        bind:start="onRecordStart"
+        bind:stop="onRecordStop"
+        bind:error="onRecordError"
+      />
+    </block>
+
+    <block wx:else>
+      <view class="preview-section">
+        <view class="preview-icon" bind:tap="onPreviewPlay">
+          <text>{{playing ? '⏸️' : '▶️'}}</text>
+        </view>
+        <view class="preview-info">
+          <view class="preview-duration">{{duration}}秒</view>
+          <view class="preview-tip">点击播放预览</view>
+        </view>
+        <view class="re-record" bind:tap="onReRecord">重录</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 胎动标记 -->
+  <view class="reaction-section" wx:if="{{recorded}}">
+    <view class="reaction-label">宝宝有反应吗？</view>
+    <view class="reaction-options">
+      <view
+        class="reaction-option {{fetalResponse === 'moved' ? 'active' : ''}}"
+        bind:tap="onFetalResponse"
+        data-value="moved"
+      >
+        <text class="reaction-emoji">👶</text>
+        <text>动了</text>
+      </view>
+      <view
+        class="reaction-option {{fetalResponse === 'no_reaction' ? 'active' : ''}}"
+        bind:tap="onFetalResponse"
+        data-value="no_reaction"
+      >
+        <text class="reaction-emoji">😴</text>
+        <text>没反应</text>
+      </view>
+      <view
+        class="reaction-option {{fetalResponse === 'uncertain' ? 'active' : ''}}"
+        bind:tap="onFetalResponse"
+        data-value="uncertain"
+      >
+        <text class="reaction-emoji">❓</text>
+        <text>不确定</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section" wx:if="{{recorded}}">
+    <button class="save-btn" bind:tap="onSave" loading="{{saving}}">
+      保存录音
+    </button>
+    <button class="share-btn" bind:tap="onShare" loading="{{sharing}}">
+      保存并分享给伴侣
+    </button>
+  </view>
+</view>

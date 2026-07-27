@@ -1,0 +1,48 @@
+<view class="stories-page">
+  <!-- 分类筛选 -->
+  <scroll-view class="category-filter" scroll-x>
+    <view
+      class="category-item {{category === item.value ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="value"
+      bind:tap="onCategoryTap"
+      data-category="{{item.value}}"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 故事列表 -->
+  <view class="stories-list">
+    <view
+      class="story-item"
+      wx:for="{{stories}}"
+      wx:key="id"
+      bind:tap="onStoryTap"
+      data-id="{{item.id}}"
+    >
+      <view class="story-info">
+        <view class="story-title">{{item.title}}</view>
+        <view class="story-meta">
+          <text class="story-category" wx:if="{{item.category === 'fairy_tale'}}">童话</text>
+          <text class="story-category" wx:elif="{{item.category === 'fable'}}">寓言</text>
+          <text class="story-category" wx:else>睡前故事</text>
+          <text class="story-duration" wx:if="{{item.duration_min}}">约{{item.duration_min}}分钟</text>
+        </view>
+        <view class="story-preview">{{item.content}}</view>
+      </view>
+      <view class="story-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{stories.length === 0 && !loading}}">
+    <text class="empty-icon">📖</text>
+    <text class="empty-text">暂无故事</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading && stories.length > 0}}">
+    加载中...
+  </view>
+</view>

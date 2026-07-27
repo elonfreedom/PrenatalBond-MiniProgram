@@ -1,0 +1,47 @@
+<view class="profile-page">
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <image class="avatar" src="{{userInfo.avatar_url || '/static/icons/default-avatar.png'}}" mode="aspectFill" />
+    <view class="user-info">
+      <view class="name">{{userInfo.nickname || '用户'}}</view>
+      <view class="role" wx:if="{{spaceInfo}}">{{spaceInfo.my_role === 'mother' ? '妈妈' : '爸爸'}}</view>
+    </view>
+    <view class="edit-btn" bind:tap="onEditProfile">编辑</view>
+  </view>
+
+  <!-- 宝宝信息 -->
+  <view class="baby-card" wx:if="{{pregnancyInfo}}">
+    <view class="card-title">宝宝信息</view>
+    <view class="baby-info">
+      <view class="baby-week">孕 {{pregnancyInfo.week}} 周</view>
+      <view class="baby-days">还有 {{pregnancyInfo.daysUntilDue}} 天见面</view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bind:tap="onInvitePartner">
+      <text class="menu-icon">💑</text>
+      <text class="menu-text">邀请伴侣</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bind:tap="onViewReport">
+      <text class="menu-icon">📊</text>
+      <text class="menu-text">周报</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item">
+      <text class="menu-icon">🔔</text>
+      <text class="menu-text">消息设置</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item">
+      <text class="menu-icon">❓</text>
+      <text class="menu-text">帮助与反馈</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bind:tap="onLogout">退出登录</view>
+</view>

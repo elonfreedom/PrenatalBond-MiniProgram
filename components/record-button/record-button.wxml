@@ -1,0 +1,18 @@
+<view class="record-button-wrap">
+  <view
+    class="record-btn {{animationClass}} {{disabled ? 'disabled' : ''}}"
+    bind:touchstart="onTouchStart"
+    bind:touchend="onTouchEnd"
+    bind:touchcancel="onTouchEnd"
+  >
+    <view class="inner-circle">
+      <view class="mic-icon">🎙️</view>
+    </view>
+    <view class="pulse-ring" wx:if="{{recording}}"></view>
+    <view class="pulse-ring delay" wx:if="{{recording}}"></view>
+  </view>
+  <view class="tip">
+    <text wx:if="{{recording}}">{{formattedTimer}}s / {{maxDuration}}s</text>
+    <text wx:else>按住录音</text>
+  </view>
+</view>

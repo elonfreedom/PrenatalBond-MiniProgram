@@ -1,0 +1,21 @@
+<view class="audio-player">
+  <view class="play-btn" bind:tap="togglePlay">
+    <image wx:if="{{playing}}" src="/static/icons/pause.png" class="icon" />
+    <image wx:else src="/static/icons/play.png" class="icon" />
+  </view>
+  <view class="info">
+    <view class="title" wx:if="{{showTitle && title}}">{{title}}</view>
+    <view class="progress-bar">
+      <slider
+        value="{{progress}}"
+        min="0"
+        max="100"
+        activeColor="#FF6B81"
+        backgroundColor="#FFE0E5"
+        block-size="12"
+        bind:change="onSliderChange"
+      />
+    </view>
+    <view class="time">{{formattedTime}}</view>
+  </view>
+</view>

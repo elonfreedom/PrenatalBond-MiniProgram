@@ -1,0 +1,47 @@
+<view class="join-page">
+  <!-- 邀请模式：显示邀请码 -->
+  <block wx:if="{{mode === 'invite'}}">
+    <view class="invite-section">
+      <view class="title">邀请伴侣加入</view>
+      <view class="subtitle">分享邀请码给Ta，一起记录宝宝的成长</view>
+
+      <view class="code-card">
+        <view class="code-label">邀请码</view>
+        <view class="code">{{inviteCode}}</view>
+        <view class="copy-btn" bind:tap="onCopyCode">复制</view>
+      </view>
+
+      <button class="share-btn" open-type="share">
+        发送给伴侣
+      </button>
+
+      <view class="enter-btn" bind:tap="onEnter">先进入首页</view>
+    </view>
+  </block>
+
+  <!-- 加入模式：输入邀请码 -->
+  <block wx:else>
+    <view class="join-section">
+      <view class="title">加入宝宝空间</view>
+      <view class="subtitle">输入伴侣分享的邀请码</view>
+
+      <view class="input-section">
+        <input
+          class="code-input"
+          placeholder="请输入邀请码"
+          value="{{inputCode}}"
+          bind:input="onCodeInput"
+          maxlength="10"
+        />
+      </view>
+
+      <button class="join-btn" bind:tap="onJoin" loading="{{loading}}" disabled="{{!inputCode}}">
+        加入空间
+      </button>
+
+      <view class="scan-btn" bind:tap="onScanCode">
+        📷 扫描二维码加入
+      </view>
+    </view>
+  </block>
+</view>

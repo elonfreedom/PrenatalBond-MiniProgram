@@ -1,0 +1,31 @@
+<view class="detail-page" wx:if="{{story}}">
+  <!-- 故事标题 -->
+  <view class="story-header">
+    <view class="story-title">{{story.title}}</view>
+    <view class="story-meta">
+      <text class="story-category" wx:if="{{story.category === 'fairy_tale'}}">童话</text>
+      <text class="story-category" wx:elif="{{story.category === 'fable'}}">寓言</text>
+      <text class="story-category" wx:else>睡前故事</text>
+      <text class="story-duration" wx:if="{{story.duration_min}}">约{{story.duration_min}}分钟</text>
+    </view>
+  </view>
+
+  <!-- 故事内容 -->
+  <view class="story-content">
+    <view class="story-text">{{story.content}}</view>
+  </view>
+
+  <!-- 朗读按钮 -->
+  <view class="action-section">
+    <button class="record-btn" bind:tap="onRecord">
+      🎙️ 给宝宝朗读这个故事
+    </button>
+    <button class="share-btn" open-type="share">
+      📤 分享给伴侣
+    </button>
+  </view>
+</view>
+
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

@@ -1,0 +1,72 @@
+<view class="index-page">
+  <loading show="{{loading}}" />
+
+  <!-- 宝宝状态卡片 -->
+  <view class="baby-card" wx:if="{{pregnancyInfo}}">
+    <view class="baby-header">
+      <view class="baby-icon">🤰</view>
+      <view class="baby-info">
+        <view class="baby-week">孕 {{pregnancyInfo.week}} 周 {{pregnancyInfo.day}} 天</view>
+        <view class="baby-stage">{{pregnancyInfo.trimester === 1 ? '孕早期' : pregnancyInfo.trimester === 2 ? '孕中期' : '孕晚期'}}</view>
+      </view>
+      <view class="partner-status {{partnerOnline ? 'online' : ''}}" bind:tap="goToPartner">
+        <view class="status-dot"></view>
+        <text>{{partnerOnline ? '伴侣在线' : '伴侣离线'}}</text>
+      </view>
+    </view>
+    <view class="baby-desc">{{pregnancyInfo.description}}</view>
+    <view class="days-left" wx:if="{{pregnancyInfo.daysUntilDue > 0}}">
+      距离预产期还有 <text class="highlight">{{pregnancyInfo.daysUntilDue}}</text> 天
+    </view>
+  </view>
+
+  <!-- 今日互动 -->
+  <view class="section">
+    <view class="section-title">今日互动</view>
+    <prompt-card
+      wx:if="{{todayPrompt}}"
+      content="{{todayPrompt.content}}"
+      category="{{todayPrompt.category}}"
+      week="{{todayPrompt.week}}"
+      bind:tap="onPromptTap"
+    />
+    <view class="no-prompt" wx:else>
+      <text>今天还没有互动推荐</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="action-item" bind:tap="onFreeRecord">
+      <view class="action-icon">🎙️</view>
+      <text>自由录音</text>
+    </view>
+    <view class="action-item" bind:tap="goToPoems">
+      <view class="action-icon">📝</view>
+      <text>读首诗</text>
+    </view>
+    <view class="action-item" bind:tap="goToPartner">
+      <view class="action-icon">💑</view>
+      <text>伴侣动态</text>
+    </view>
+  </view>
+
+  <!-- 最近录音 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">最近录音</view>
+      <view class="section-more" bind:tap="goToPartner">查看全部 ›</view>
+    </view>
+    <view class="recordings-list">
+      <recording-item
+        wx:for="{{recentRecordings}}"
+        wx:key="id"
+        recording="{{item}}"
+        bind:tap="onRecordingTap"
+      />
+      <view class="empty" wx:if="{{recentRecordings.length === 0 && !loading}}">
+        <text>还没有录音，快去和宝宝说说话吧</text>
+      </view>
+    </view>
+  </view>
+</view>

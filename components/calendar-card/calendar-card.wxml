@@ -1,0 +1,38 @@
+<view class="calendar-card">
+  <view class="header">
+    <view class="arrow" bind:tap="prevMonth">‹</view>
+    <view class="title">{{year}}年{{month}}月</view>
+    <view class="arrow" bind:tap="nextMonth">›</view>
+  </view>
+
+  <view class="weekdays">
+    <view class="weekday" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <view class="days">
+    <view
+      class="day {{item.empty ? 'empty' : ''}} {{item.isToday ? 'today' : ''}}"
+      wx:for="{{days}}"
+      wx:key="index"
+      bind:tap="onDayTap"
+      data-date="{{item.date}}"
+    >
+      <text class="day-num" wx:if="{{!item.empty}}">{{item.day}}</text>
+      <view class="dots" wx:if="{{!item.empty && (item.motherDone || item.fatherDone)}}">
+        <view class="dot mother" wx:if="{{item.motherDone}}"></view>
+        <view class="dot father" wx:if="{{item.fatherDone}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="legend">
+    <view class="legend-item">
+      <view class="dot mother"></view>
+      <text>妈妈</text>
+    </view>
+    <view class="legend-item">
+      <view class="dot father"></view>
+      <text>爸爸</text>
+    </view>
+  </view>
+</view>

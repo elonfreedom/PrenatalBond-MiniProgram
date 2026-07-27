@@ -1,0 +1,74 @@
+<view class="report-page" wx:if="{{report}}">
+  <!-- 周报卡片 -->
+  <view class="report-card">
+    <view class="report-header">
+      <view class="report-title">本周互动报告</view>
+      <view class="report-date">{{report.week_start}} ~ {{report.week_end}}</view>
+    </view>
+
+    <!-- 核心数据 -->
+    <view class="core-stats">
+      <view class="total-section">
+        <view class="total-value">{{report.total_minutes}}</view>
+        <view class="total-label">分钟</view>
+      </view>
+      <view class="total-desc">爸爸妈妈一共和宝宝说了话</view>
+    </view>
+
+    <!-- 占比条 -->
+    <view class="ratio-bar">
+      <view class="ratio-mother" style="width: {{report.mother_pct}}%"></view>
+      <view class="ratio-father" style="width: {{report.father_pct}}%"></view>
+    </view>
+    <view class="ratio-legend">
+      <view class="legend-item">
+        <view class="legend-dot mother"></view>
+        <text>妈妈 {{report.mother_pct}}%</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot father"></view>
+        <text>爸爸 {{report.father_pct}}%</text>
+      </view>
+    </view>
+
+    <!-- 详细数据 -->
+    <view class="detail-stats">
+      <view class="detail-item">
+        <view class="detail-icon">🎙️</view>
+        <view class="detail-info">
+          <view class="detail-value">{{report.total_recordings || 0}}</view>
+          <view class="detail-label">录音总数</view>
+        </view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-icon">👶</view>
+        <view class="detail-info">
+          <view class="detail-value">{{report.fetal_move_count || 0}}</view>
+          <view class="detail-label">宝宝动了</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 鼓励语 -->
+    <view class="encourage">
+      <text wx:if="{{report.father_pct >= 40}}">爸爸参与度很高，宝宝一定很开心 🌟</text>
+      <text wx:elif="{{report.father_pct >= 20}}">爸爸继续加油，宝宝想听到你的声音 💪</text>
+      <text wx:else>提醒爸爸多和宝宝说说话吧 ❤️</text>
+    </view>
+  </view>
+
+  <!-- 分享按钮 -->
+  <button class="share-btn" open-type="share">
+    分享到朋友圈
+  </button>
+</view>
+
+<view class="empty" wx:if="{{!loading && !report}}">
+  <text class="empty-icon">📊</text>
+  <text class="empty-text">还没有周报数据</text>
+  <text class="empty-tip">多和宝宝互动，下周就有啦</text>
+</view>
+
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

@@ -1,0 +1,10 @@
+<view class="prompt-card" bind:tap="onTap">
+  <view class="icon-wrap">
+    <text class="icon">{{categoryIcon}}</text>
+  </view>
+  <view class="content">
+    <view class="category">{{categoryName}}</view>
+    <view class="text">{{content}}</view>
+  </view>
+  <view class="arrow">›</view>
+</view>

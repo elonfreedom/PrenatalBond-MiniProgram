@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "故事库",
+  "usingComponents": {
+    "loading": "/components/loading/loading"
+  }
+}

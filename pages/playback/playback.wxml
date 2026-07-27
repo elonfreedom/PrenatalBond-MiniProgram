@@ -1,0 +1,68 @@
+<view class="playback-page" wx:if="{{recording}}">
+  <!-- 用户信息 -->
+  <view class="user-section">
+    <image class="avatar" src="{{recording.user.avatar_url || '/static/icons/default-avatar.png'}}" mode="aspectFill" />
+    <view class="user-info">
+      <view class="name">{{recording.user.nickname || '匿名用户'}}</view>
+      <view class="time">{{recording.formattedTime}}</view>
+    </view>
+    <view class="duration">{{recording.formattedDuration}}</view>
+  </view>
+
+  <!-- 播放器 -->
+  <view class="player-section">
+    <audio-player
+      src="{{recording.audio_url}}"
+      duration="{{recording.duration}}"
+      showTitle="{{false}}"
+    />
+  </view>
+
+  <!-- 胎动标记 -->
+  <view class="reaction-section">
+    <view class="reaction-label">宝宝有反应吗？</view>
+    <view class="reaction-options">
+      <view
+        class="reaction-option {{recording.fetal_response === 'moved' ? 'active' : ''}}"
+        bind:tap="onReaction"
+        data-value="moved"
+      >
+        <text class="reaction-emoji">👶</text>
+        <text>动了</text>
+      </view>
+      <view
+        class="reaction-option {{recording.fetal_response === 'no_reaction' ? 'active' : ''}}"
+        bind:tap="onReaction"
+        data-value="no_reaction"
+      >
+        <text class="reaction-emoji">😴</text>
+        <text>没反应</text>
+      </view>
+      <view
+        class="reaction-option {{recording.fetal_response === 'uncertain' ? 'active' : ''}}"
+        bind:tap="onReaction"
+        data-value="uncertain"
+      >
+        <text class="reaction-emoji">❓</text>
+        <text>不确定</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="action-section">
+    <view class="like-btn {{liked ? 'liked' : ''}}" bind:tap="onLike">
+      <text class="like-icon">❤️</text>
+      <text class="like-text">{{liked ? '已点赞' : '点赞'}}</text>
+      <text class="like-count" wx:if="{{recording.like_count > 0}}">{{recording.like_count}}</text>
+    </view>
+    <view class="share-btn" bind:tap="onShare">
+      <text>📤</text>
+      <text>分享给伴侣</text>
+    </view>
+  </view>
+</view>
+
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>
